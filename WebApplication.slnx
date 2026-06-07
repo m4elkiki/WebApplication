@@ -1,3 +1,9 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="commands-depl.yaml" />
+    <File Path="platforms-np-srv.yaml" />
+    <File Path="webapplication.yaml" />
+  </Folder>
+  <Project Path="CommandsService/CommandsService.csproj" Id="07e9903a-8827-4206-b7c4-fbb555b1f39f" />
   <Project Path="WebApplication/WebApplication.csproj" />
 </Solution>

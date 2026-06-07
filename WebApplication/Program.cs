@@ -16,13 +16,16 @@ builder.Services.AddCors(options =>
 builder.Services.AddDbContext<WebApplication.Data.AppDbContext>(options =>
     options.UseInMemoryDatabase("InMem"));
 builder.Services.AddScoped<WebApplication.Data.IPlatformRepo, WebApplication.Data.PlatformRepo>();
-
+builder.Services.AddHttpClient<WebApplication.SyncDataServices.Http.ICommandDataClient, WebApplication.SyncDataServices.Http.HttpCommandDataClient>();
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(cfg =>
 {
     cfg.AddMaps(AppDomain.CurrentDomain.GetAssemblies());
 });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+Console.WriteLine($"--> CommandService Endpoint {builder.Configuration["CommandService"]}");
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();

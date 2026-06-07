@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commands-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: commandsservice
+  template:
+    metadata:
+      labels:
+        app: commandsservice
+    spec:
+     # hostNetwork: true  👈 أضف هذا السطر هنا لتوصيل الحاوية بجهازك مباشرة
+      containers:
+        - name: commandsservice
+          image: commandsservice:prod
+          imagePullPolicy: IfNotPresent
+              # --- أضف الأسطر الثلاثة التالية هنا ---
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:80"
+            - name: ASPNETCORE_HTTP_PORTS
+              value: "80"  # 👈 قم بتغيير هذه من 8080 إلى 80 لمنع التضارب
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development" # 👈 هذه ستجعل التطبيق يطبع الأخطاء والـ Logs فوراً!
+    # --------------------------------------
+          ports:
+            - containerPort: 80
+              # Add these two lines to force the container to stay alive:
+         # command: ["/bin/sh", "-c"]
+         # args: ["while true; do sleep 30; done"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: commands-clusterip-srv
+spec:
+  type: ClusterIP
+  selector:
+    app: commandsservice
+  ports:
+    - name: commandsservice
+      protocol: TCP
+      port: 80
+      targetPort: 80
