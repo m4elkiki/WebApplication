@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path="../../../../../Windows/System32/drivers/etc/hosts" />
     <File Path="commands-depl.yaml" />
+    <File Path="ingress-srv.yaml" />
+    <File Path="local-pvc.yaml" />
     <File Path="platforms-np-srv.yaml" />
     <File Path="webapplication.yaml" />
   </Folder>
